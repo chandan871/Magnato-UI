@@ -6,11 +6,16 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MaterialModule } from './../../../material/src/public-api';
+import { LibCoreModule, FileService } from './../../../lib-core/src/public-api';
 import { TopMenuComponent } from './top-menu/top-menu.component';
 import { FooterComponent } from './footer/footer.component';
 import { LoginComponent } from './login/login.component';
 import { RegistrationComponent } from './registration/registration.component';
 import { AdminSideMenuComponent } from './admin-side-menu/admin-side-menu.component';
+import { HomePageComponent } from './torrent-home/home-page/home-page.component';
+import { HttpClientModule } from '@angular/common/http';
+
+
 
 @NgModule({
   declarations: [
@@ -19,17 +24,20 @@ import { AdminSideMenuComponent } from './admin-side-menu/admin-side-menu.compon
     FooterComponent,
     LoginComponent,
     RegistrationComponent,
-    AdminSideMenuComponent
+    AdminSideMenuComponent,
+    HomePageComponent,
   ],
   imports: [
     BrowserModule,
     ReactiveFormsModule,
     FormsModule,
     BrowserAnimationsModule,
+    HttpClientModule,
     MaterialModule,
+    LibCoreModule,
     AppRoutingModule
   ],
-  providers: [],
+  providers: [FileService],
   bootstrap: [AppComponent]
 })
 export class HomeModule { }
