@@ -1,0 +1,18 @@
+<div fxLayout="row" fxLayout.xs="column" fxFlexFill class="component-color">
+  <div fxFlex="15" class="sec1" class="side-space">
+  </div>
+  <div fxFlex="70" class="sec2">
+    <mat-card>
+    <h1> <h3 class="text-danger">MAGNETO Easy Torrents Downloader</h3></h1>
+    <mat-form-field>
+      <i class="fas fa-magnet"></i>
+      <input autofocus type="text" matInput placeholder="Paste or drop your magnet link here" #link>
+    </mat-form-field>
+    <button type="submit" (click)="getMagnetLink(link.value)" mat-raised-button color="primary">Convert</button>
+  </mat-card>
+    <h2>Convert torrent link into direct download link</h2>
+    <img alt="" class="img-fluid" src="./../../../assets/images/torrentimg1.jpg" width="80%">
+  </div>
+  <div fxFlex="15" class="sec3" >
+    </div>
+    </div>
