@@ -1,0 +1,40 @@
+.bounds {
+  background-color:#ddd;
+  height :800px;
+}
+
+.sec1 {
+  background: red;
+  color:white;
+  text-align: left;
+}
+
+.sec2 {
+  background: #d81b60;
+  color:blue;
+
+}
+
+.sec3 {
+  background: blue;
+  color:white;
+}
+
+.sec1, .sec2, .sec3 {
+  padding-top:20px;
+}
+
+.content {
+  min-width: 300px;
+  /*height: 400px;*/
+}
+
+.font-color{
+  color: antiquewhite;
+}
+
+.links label {
+  display: inline-block;
+  margin: 10px 5px;
+  text-align: center;
+}

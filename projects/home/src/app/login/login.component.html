@@ -1,0 +1,30 @@
+
+<div fxLayout="row" fxLayout.xs="column" fxFlexFill class="component-color">
+  <div fxFlex="5" class="sec1" class="side-space">
+  </div>
+  <div fxFlex="55" class="sec2" >
+    <img alt="" class="img-fluid" src="./../../assets/images/otsm2.jpg" width="80%">
+  </div>
+  <div fxFlex="40" class="sec3" >
+<div class="login-container">
+  <div class="login-content">
+    <mat-toolbar class="login-toolbar" color="primary">LOGIN</mat-toolbar>
+    <mat-card>
+      <form [formGroup]="loginForm" novalidate (ngSubmit)="onSubmit()">
+        <mat-form-field>
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <input autofocus type="text" matInput placeholder="Username" formControlName="username">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input type="password" autocomplete="false" matInput placeholder="Password" formControlName="password">
+        </mat-form-field>
+
+        <button type="submit" mat-raised-button color="primary">Login</button>
+      </form>
+    </mat-card>
+  </div>
+</div>
+</div>
+</div>

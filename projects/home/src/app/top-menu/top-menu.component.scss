@@ -1,0 +1,15 @@
+.menu-spacer {
+  flex: 1 1 auto;
+}
+.toolbar-setting{
+  background-color: #d81b60;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+}
+@media only screen and (min-width: 960px) {
+  .mobile-view {
+    display: none;
+  }
+}
