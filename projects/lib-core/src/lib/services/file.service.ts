@@ -15,7 +15,7 @@ export class FileService {
    return this.http.post(this.url+'/add', link);
   }
 
-  downloadTorrent(){
-
+  downloadTorrent(): Observable<object>{
+    return this.http.get(this.url+'/downloadblob');
   }
 }
