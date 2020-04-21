@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { FileService } from './../../../../../lib-core/src/public-api';
 
 @Component({
@@ -7,8 +8,8 @@ import { FileService } from './../../../../../lib-core/src/public-api';
   styleUrls: ['./home-page.component.scss']
 })
 export class HomePageComponent implements OnInit {
-
-  constructor(private file: FileService) { }
+  fileUrl;
+  constructor(private file: FileService, private sanitizer: DomSanitizer) { }
 
   ngOnInit(): void {
   }
@@ -20,6 +21,16 @@ export class HomePageComponent implements OnInit {
 
     })
 
+  }
+  downloadFiles(){
+    let blobData: any;
+    this.file.downloadTorrent().subscribe((data)=>{
+      blobData = data;
+    })
+    const blob = new Blob([blobData], { type: 'application/octet-stream' });
+    console.log(blobData);
+
+    this.fileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(blob));
   }
 
 }
