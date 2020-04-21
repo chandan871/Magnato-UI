@@ -9,6 +9,7 @@ import { FileService } from './../../../../../lib-core/src/public-api';
 })
 export class HomePageComponent implements OnInit {
   fileUrl;
+  fileInfo: any;
   constructor(private file: FileService, private sanitizer: DomSanitizer) { }
 
   ngOnInit(): void {
@@ -16,21 +17,26 @@ export class HomePageComponent implements OnInit {
 
   getMagnetLink(link){
     console.log(link);
-    this.file.saveMagnetLink(link).subscribe((data)=>{
-      console.log(data, "error");
-
+    let payload: any = {magnet: link};
+    this.file.saveMagnetLink(payload).subscribe((data)=>{
+      console.log(data, 'error');
+      this.fileInfo = data;
     })
 
   }
   downloadFiles(){
-    let blobData: any;
+    /* let blobData: any;
     this.file.downloadTorrent().subscribe((data)=>{
+      console.log(data);
+
       blobData = data;
     })
     const blob = new Blob([blobData], { type: 'application/octet-stream' });
     console.log(blobData);
 
     this.fileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(blob));
+    console.log(this.fileUrl); */
+    window.open(this.file.downloadTorrent());
   }
 
 }

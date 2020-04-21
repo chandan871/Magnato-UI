@@ -12,10 +12,11 @@ export class FileService {
   constructor(private http: HttpClient) {console.log("serive called"); }
 
   saveMagnetLink(link: string): Observable<object>{
-   return this.http.post(this.url+'/add', link);
+   return this.http.post(this.url+'/addtorrent', link);
   }
 
-  downloadTorrent(): Observable<object>{
-    return this.http.get(this.url+'/downloadblob');
+  downloadTorrent(): any{
+   // return this.http.get(this.url+'/downloadblob');
+   return this.url+'/downloadblob';
   }
 }

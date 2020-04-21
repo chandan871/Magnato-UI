@@ -10,10 +10,36 @@
     </mat-form-field>
     <button type="submit" (click)="getMagnetLink(link.value)" mat-raised-button color="primary">Convert</button>
   </mat-card>
+  <br>
+  <ng-container >
+  <mat-card>
+    <mat-form-field>
+      <mat-icon>folder_open</mat-icon>
+      <!-- {{fileInfo.FileInfo[0].torrentName}} --> {{"Some File"}}
+      <div class="example-button-row">
+        <div class="example-flex-container">
+          <div class="example-button-container">
+            <button mat-mini-fab color="accent" (click)="downloadFiles()">
+              <mat-icon>cloud_download</mat-icon>
+            </button>
+          </div>
+          <div class="example-button-container">
+            <button mat-mini-fab color="warn">
+              <mat-icon>delete_forever</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-form-field>
+  </mat-card>
+</ng-container>
     <h2>Convert torrent link into direct download link</h2>
     <img alt="" class="img-fluid" src="./../../../assets/images/torrentimg1.jpg" width="80%">
-    <a [href]="fileUrl" download="file.txt" (click)="downloadFiles()">DownloadFile</a>
+    <a [href]="fileUrl" download="sample.mp4" (click)="downloadFiles()">DownloadFile</a>
   </div>
   <div fxFlex="15" class="sec3" >
+    <!-- <video id="videoPlayer" controls muted="muted" autoplay>
+      <source src="http://192.168.0.106:9000/video" type="video/mp4">
+    </video> -->
     </div>
     </div>
