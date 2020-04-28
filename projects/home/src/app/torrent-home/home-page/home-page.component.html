@@ -15,7 +15,7 @@
   <mat-card>
     <mat-form-field>
       <mat-icon>folder_open</mat-icon>
-      <!-- {{fileInfo.FileInfo[0].torrentName}} --> {{"Some File"}}
+      <p *ngIf="fileInfo">{{fileInfo.FileInfo[0].torrentName}}</p>
       <div class="example-button-row">
         <div class="example-flex-container">
           <div class="example-button-container">
