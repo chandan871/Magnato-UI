@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { FileService } from './../../../../../lib-core/src/public-api';
+declare const WebTorrent: any ;
+
+
 
 @Component({
   selector: 'home-home-page',
@@ -13,11 +16,13 @@ export class HomePageComponent implements OnInit {
   constructor(private file: FileService, private sanitizer: DomSanitizer) { }
 
   ngOnInit(): void {
+  this.playMedia();
+
   }
 
   getMagnetLink(link){
     console.log(link);
-    let payload: any = {magnet: link};
+    const payload: any = {magnet: link};
     this.file.saveMagnetLink(payload).subscribe((data)=>{
       console.log(data, 'error');
       this.fileInfo = data;
@@ -37,6 +42,26 @@ export class HomePageComponent implements OnInit {
     this.fileUrl = this.sanitizer.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(blob));
     console.log(this.fileUrl); */
     window.open(this.file.downloadTorrent());
+  }
+  playMedia(){
+    const torrentId = 'magnet:?xt=urn:btih:5ce0bfba1c5a73ced27e47d5e24baab162b5c97e&dn=Bloodshot.2020.1080p.WEBRip.x264.AAC5.1-MP4&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.publicbt.com%3A80&tr=udp%3A%2F%2Ftracker.ccc.de%3A80'+'&tr=wss%3A%2F%2Ftracker.btorrent.xyz&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&tr=wss%3A%2F%2Ftracker.fastcast.nz&ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F';
+    //const torrentId = 'magnet:?xt=urn:btih:2725fb69744ce5f7329e270942f7c08bc58a3adb&dn=Bad+Boys+%281995%29+720p+-+mkv+-+550mb+-+YIFY&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.publicbt.com%3A80&tr=udp%3A%2F%2Ftracker.ccc.de%3A80'+'&tr=wss%3A%2F%2Ftracker.btorrent.xyz&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&tr=wss%3A%2F%2Ftracker.fastcast.nz&ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F';
+    const client = new WebTorrent()
+    console.log(client);
+    client.add(torrentId, function (torrent) {
+      console.log(torrent);
+      console.log(torrent.magnetURI);
+      // Torrents can contain many files. Let's use the .mp4 file
+      const file = torrent.files.find(function (file) {
+        console.log(file);
+
+        return file.name.endsWith('.mp4')||file.name.endsWith('.mkv')
+      })
+
+      // Stream the file in the browser
+      file.appendTo('#output')
+      document.querySelector('video').setAttribute('type', 'video/webm');
+    })
   }
 
 }

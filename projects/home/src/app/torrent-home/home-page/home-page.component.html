@@ -13,7 +13,7 @@
   <br>
   <ng-container >
   <mat-card>
-    <mat-form-field>
+
       <mat-icon>folder_open</mat-icon>
       <p *ngIf="fileInfo">{{fileInfo.FileInfo[0].torrentName}}</p>
       <div class="example-button-row">
@@ -30,7 +30,7 @@
           </div>
         </div>
       </div>
-    </mat-form-field>
+
   </mat-card>
 </ng-container>
     <h2>Convert torrent link into direct download link</h2>
@@ -42,4 +42,7 @@
       <source src="http://192.168.0.106:9000/video" type="video/mp4">
     </video> -->
     </div>
+    </div>
+    <div id="output">
+      <!-- The video player will be added here -->
     </div>
