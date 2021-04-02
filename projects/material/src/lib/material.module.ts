@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { MatCarouselModule } from '@ngmodule/material-carousel';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -31,7 +32,8 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     MatSidenavModule,
     MatListModule,
     MatButtonModule,
-    FlexLayoutModule
+    FlexLayoutModule,
+    MatCarouselModule.forRoot()
   ],
   exports: [
     MatCardModule,
@@ -45,10 +47,8 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     MatSidenavModule,
     MatListModule,
     MatButtonModule,
-    FlexLayoutModule
-
-
-
+    FlexLayoutModule,
+    MatCarouselModule
   ]
 })
 export class MaterialModule { }
