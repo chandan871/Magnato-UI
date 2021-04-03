@@ -1,22 +1,25 @@
 /* You can add global styles to this file, and also import other style files */
 @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
-.carousel-list {
-  width: 35% !important;
-  height: 0 !important;
-  display: flex !important;
-  flex-shrink: 0 !important;
-  position: relative !important;
-  padding: 0 !important;
-  margin-right: 20rem !important;
-  min-width: 0 !important;
-  height: 100% !important;
-  transform: translateX(calc(20% + 2em)) !important;
-}
-// ul li{
-//   //padding: 0 !important;
-//   min-width: 0 !important;
-//   height: 100% !important;
-//   margin-right: 20rem !important;
-//   transform: translateX(calc(10% + 0em)) !important;
-//   }
+ //.carousel-list {
 
+.carousel-slide {
+  margin-right: 4rem;
+  padding-right: 0px !important;
+  max-width: 300px !important;
+  max-height: 250px !important;
+  box-shadow: 5px 15px 30px rgba(0,0,0,0.3) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+
+}
+
+.carousel-slide img {
+  width: 100% !important;
+height:100% !important;
+object-fit: cover !important;
+object-position:top !important;
+
+}
+// .carousel{
+//   border-radius: 5% !important;
+// }
