@@ -23,3 +23,13 @@ object-position:top !important;
 // .carousel{
 //   border-radius: 5% !important;
 // }
+
+.card-movies {
+    margin-right: 2rem;
+    padding-right: 0px !important;
+    max-width: 180px !important;
+    max-height: 250px !important;
+    box-shadow: 5px 15px 30px rgba(0,0,0,0.3) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
