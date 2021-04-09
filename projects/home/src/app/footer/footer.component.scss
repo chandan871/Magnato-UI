@@ -10,8 +10,9 @@
 }
 
 .sec2 {
-  background: #d81b60;
-  color:blue;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-weight: 300;
+  padding-bottom: 1rem;
 
 }
 
@@ -37,4 +38,9 @@
   display: inline-block;
   margin: 10px 5px;
   text-align: center;
+}
+.text-header {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-weight: 300;
+  padding-bottom: 1rem;
 }

@@ -14,6 +14,7 @@ import { RegistrationComponent } from './registration/registration.component';
 import { AdminSideMenuComponent } from './admin-side-menu/admin-side-menu.component';
 import { HomePageComponent } from './torrent-home/home-page/home-page.component';
 import { HttpClientModule } from '@angular/common/http';
+import { SearchBoxComponent } from './top-menu/search-box/search-box.component';
 
 
 
@@ -26,6 +27,7 @@ import { HttpClientModule } from '@angular/common/http';
     RegistrationComponent,
     AdminSideMenuComponent,
     HomePageComponent,
+    SearchBoxComponent,
   ],
   imports: [
     BrowserModule,

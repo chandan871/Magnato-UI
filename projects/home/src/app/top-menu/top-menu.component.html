@@ -6,6 +6,7 @@
       </button>
       <span [routerLink] = "['home']" mat-button>X-Stream...</span>
       <span class="menu-spacer"></span>
+      <div fxFlex="60" class="sec2">
       <div fxShow="true" fxHide.lt-md class="nav-menu">
         <!-- The following menu items will be hidden on both SM and XS screen sizes -->
         <a [routerLink] = "['login']" mat-button>HOME</a>
@@ -13,9 +14,11 @@
         <a href="#" mat-button>TV SHOWS</a>
         <a href="#" mat-button>CATEGORY</a>
         <a href="#" mat-button>HINDI DUBBED</a>
-
-
       </div>
+    </div>
+      <div fxFlex="22" class="sec2">
+      <home-search-box></home-search-box>
+    </div>
     </mat-toolbar-row>
   </mat-toolbar>
 </div>
