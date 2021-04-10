@@ -82,3 +82,20 @@ section {
 .mat-movie-header {
   margin-bottom: 37px !important;
 }
+
+.card-movie {
+    // margin-right: 2rem;
+    margin: 7%, 0;
+    padding-right: 0px !important;
+    max-width: 180px !important;
+    max-height: 250px !important;
+    box-shadow: 5px 15px 30px rgba(0,0,0,0.3) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    
+}
+
+.movie-flow {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}

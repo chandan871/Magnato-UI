@@ -15,6 +15,7 @@ import { AdminSideMenuComponent } from './admin-side-menu/admin-side-menu.compon
 import { HomePageComponent } from './torrent-home/home-page/home-page.component';
 import { HttpClientModule } from '@angular/common/http';
 import { SearchBoxComponent } from './top-menu/search-box/search-box.component';
+import { HomePageService } from './torrent-home/home-page/service/home-page.service';
 
 
 
@@ -39,7 +40,7 @@ import { SearchBoxComponent } from './top-menu/search-box/search-box.component';
     LibCoreModule,
     AppRoutingModule
   ],
-  providers: [FileService],
+  providers: [FileService, HomePageService],
   bootstrap: [AppComponent]
 })
 export class HomeModule { }
