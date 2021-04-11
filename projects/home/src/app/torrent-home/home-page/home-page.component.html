@@ -29,7 +29,7 @@
 <br><br><br><br>
 <div fxLayout="row" class="movie-flow">
   <div *ngFor="let movie of movieListResponse; let i = index" ng-class-even="'md-col-6'" ng-class-odd="'row'">
-    <div class="card-movie">
+    <div class="card-movie" (click)="navigateToMovieLnding()">
       <img [src]="movie[0].image" width="auto">
       <br>
     </div>

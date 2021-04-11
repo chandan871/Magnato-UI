@@ -16,6 +16,7 @@ import { HomePageComponent } from './torrent-home/home-page/home-page.component'
 import { HttpClientModule } from '@angular/common/http';
 import { SearchBoxComponent } from './top-menu/search-box/search-box.component';
 import { HomePageService } from './torrent-home/home-page/service/home-page.service';
+import { MovieLandingComponent } from './torrent-home/movie-landing/movie-landing.component';
 
 
 
@@ -29,6 +30,7 @@ import { HomePageService } from './torrent-home/home-page/service/home-page.serv
     AdminSideMenuComponent,
     HomePageComponent,
     SearchBoxComponent,
+    MovieLandingComponent,
   ],
   imports: [
     BrowserModule,

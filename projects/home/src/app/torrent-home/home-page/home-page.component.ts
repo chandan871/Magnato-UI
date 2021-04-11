@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { FileService } from './../../../../../lib-core/src/public-api';
@@ -23,7 +24,9 @@ export class HomePageComponent implements OnInit, OnDestroy {
   private ngUnSubscribe: Subject<void>
 
 
-  constructor(private homeService: HomePageService, private sanitizer: DomSanitizer) { 
+  constructor(private homeService: HomePageService, 
+              private sanitizer: DomSanitizer,
+              private router: Router) { 
     this.ngUnSubscribe = new Subject<void>();
   }
 
@@ -42,6 +45,10 @@ export class HomePageComponent implements OnInit, OnDestroy {
     this.ngUnSubscribe.complete();
   }
 
+  /**
+   * fetches list of movie
+   * returns void
+   */
   private getListOfMovies(): void {
     this.homeService.getAllMovies().pipe(
       takeUntil(this.ngUnSubscribe.asObservable())).subscribe((movieList: any) => {
@@ -50,6 +57,14 @@ export class HomePageComponent implements OnInit, OnDestroy {
       }), ((error: any) => {
         console.log(error);
       })
+  }
+
+  /**
+   * navigates to movie lnding page
+   * returns void
+   */
+  public navigateToMovieLnding(): void {
+    this.router.navigate(['home/movie-landing']);
   }
 
 }

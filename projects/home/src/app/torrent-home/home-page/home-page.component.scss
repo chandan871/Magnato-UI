@@ -85,7 +85,11 @@ section {
 
 .card-movie {
     // margin-right: 2rem;
-    margin: 7%, 0;
+    //margin: 7%, 7%, 7%, 7% !important;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    margin-right: 1rem;
+    margin-left: 1rem;
     padding-right: 0px !important;
     max-width: 180px !important;
     max-height: 250px !important;
