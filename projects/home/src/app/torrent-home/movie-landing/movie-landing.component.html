@@ -1,10 +1,12 @@
 <br><br>
+<mat-card></mat-card>
+<mat-card>
 <div class="card-body">
     <div class="row">
-       <div class="col-md-2 d-none d-md-block"><img alt="SAS: Red Notice" class="lazy img-thumbnail loaded" height="300" src="https://img.vxdn.net/p-max/200/sas-red-notice-102244.jpg" width="200" data-ll-status="loaded"></div>
+       <div class="col-md-2 d-none d-md-block"><img alt="SAS: Red Notice" class="lazy img-thumbnail loaded" height="300" [src]="mediaDetilsResponse.poster" width="200" data-ll-status="loaded"></div>
        <div class="col-md-7 border-right">
-          <h3 class="card-title">SAS: Red Notice</h3>
-          <p class="card-text font-italic">A small army of well trained criminals led by Laszlo Antonov have hijacked the Eurostar deep beneath the English Channel.</p>
+          <h3 class="card-title">{{mediaDetilsResponse.title}}</h3>
+          <p class="card-text font-italic">{{mediaDetilsResponse.story}}</p>
           <div class="row">
              <div class="col-md-7">
                 <p class="mb-1"><strong>Genre:</strong> <a href="/genre/action.html" title="Action">Action</a></p>
@@ -27,4 +29,15 @@
        </div>
     </div>
  </div>
+ <h6 class="card-title">{{"Star Cast"}}</h6>
+ <div fxLayout="row" class="movie-flow">
+   <div *ngFor="let cast of mediaDetilsResponse.cast; let i = index; let first= first; let last=last;" class="movie-flow">
+     <div class="card-movie">
+       <img [src]="cast.image" height="150" width="100">
+       <p>{{cast.name}}</p>
+       <br>
+     </div>
+   </div>
+ </div>
+</mat-card>
 

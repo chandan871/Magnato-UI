@@ -26,6 +26,19 @@ export class HomePageService {
         return observableThrowError (error);
       })
     )
-    
   }
+  
+/**
+   * method used to fetch list of movies
+   */
+ public getMovieDetails(): Observable<Object> {
+  return this.http.get(this.api+API_MAP.API_200_getMovieDetails.url).pipe(
+    map((response: HttpResponse<Object>) => {
+      console.log(response);
+      return response;
+    }), catchError((error: HttpErrorResponse) => {
+      return observableThrowError (error);
+    })
+  )
+ }
 }
