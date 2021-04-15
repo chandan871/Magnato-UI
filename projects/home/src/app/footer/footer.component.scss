@@ -1,178 +1,66 @@
-.bounds {
-  background-color:#ddd;
-  height :800px;
-}
-
-.sec1 {
-  background: red;
-  color:white;
-  text-align: left;
-}
-
-.sec2 {
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  font-weight: 300;
-  padding-bottom: 1rem;
-
-}
-
-.sec3 {
-  background: blue;
-  color:white;
-}
-
-.sec1, .sec2, .sec3 {
-  padding-top:20px;
-}
-
-.content {
-  min-width: 300px;
-  /*height: 400px;*/
-}
-
-.font-color{
-  color: antiquewhite;
-}
-
-.links label {
-  display: inline-block;
-  margin: 10px 5px;
-  text-align: center;
-}
-.text-header {
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  font-weight: 300;
-  padding-bottom: 1rem;
-}
-
-// Form here new temp
-
-// @import 'bootstrap/bootstrap';
-// @import 'bootstrap/variables';
-// @import 'bootstrap/mixins';
-
-$font-primary: 'Poppins',Arial, sans-serif;
-$primary: #a3de83;
-
-body{
-	font-family: $font-primary;
-	font-size: 15px;
-	line-height: 1.8;
-	font-weight: normal;
-}
-a {
-	transition: .3s all ease;
-	&:hover, &:focus {
-		text-decoration: none !important;
-		outline: none !important;
-	}
-}
-h1, h2, h3, h4, h5,
-.h1, .h2, .h3, .h4, .h5 {
-	line-height: 1.5;
-	font-weight: 400;
-	font-family: $font-primary;
-}
-
-
-//COVER BG
-.img,
-.blog-img,
-.user-img{
-	background-size: cover;
-	background-repeat: no-repeat;
-	background-position: center center;
-}
-
-.ftco-footer-social {
-	li {
-		list-style: none;
-		margin: 0 10px 0 0;
-		display: inline-block;
-		a {
-			height: 40px;
-			width: 40px;
-			display: block;
-			background: black;
-			border-radius: 50%;
-			position: relative;
-			span {
-				position: absolute;
-				font-size: 20px;
-				top: 50%;
-				left: 50%;
-				transform: translate(-50%, -50%);
-			}
-			&:hover {
-				color: white;
-			}
-		}
-	}
-}
-
-
-//FORM CONTROL
-.form-control {
-	height: 52px;
-	background:black;;
-	color: black;
-	font-size: 18px;
-	border-radius: 0px;
-	box-shadow: none;
-	border: 1px solid rgba(0,0,0,.1);
-	&:focus, &:active {
-		outline: none !important;
-		box-shadow: none;
-	}
-}
-textarea.form-control {
-	height: inherit!important;
-}
-
-.ftco-section{
-	padding: 12em 0;
-	h2{
-		margin-bottom: 0;
-	}
-}
-
-footer{
-	padding: 7em 0;
-}
-
-//FOOTER 07
-.footer-07{
-	background: #948282;
-	a{
-		color: $primary;
-	}
-	p{
-		color: rgba(255,255,255,.3);
-	}
-	.footer-heading{
-		font-size: 30px;
-		color: white;
-		font-weight: 700;
-		margin-bottom: 30px;
-		.logo{
-			color: white;
-		}
-	}
-	.menu{
-		margin-bottom: 30px;
-		a{
-			color: rgba(255,255,255,.6);
-			margin: 0 10px;
-			text-transform: uppercase;
-			letter-spacing: 1px;
-		}
-	}
-	.ftco-footer-social{
-		li{
-			a{
-				background: transparent;
-				border: 1px solid $primary;
-			}
-		}
-	}
-}
+.footer-basic {
+	padding:40px 0;
+	background-color:#ffffff;
+	color:#4b4c4d;
+  }
+  
+  .footer-basic ul {
+	padding:0;
+	list-style:none;
+	text-align:center;
+	font-size:18px;
+	line-height:1.6;
+	margin-bottom:0;
+  }
+  
+  .footer-basic li {
+	padding:0 10px;
+  }
+  
+  .footer-basic ul a {
+	color:inherit;
+	text-decoration:none;
+	opacity:0.8;
+  }
+  
+  .footer-basic ul a:hover {
+	opacity:1;
+  }
+  
+  .footer-basic .social {
+	text-align:center;
+	padding-bottom:25px;
+  }
+  
+  .footer-basic .social > a {
+	font-size:24px;
+	width:40px;
+	height:40px;
+	line-height:40px;
+	display:inline-block;
+	text-align:center;
+	border-radius:50%;
+	border:1px solid #ccc;
+	margin:0 8px;
+	color:inherit;
+	opacity:0.75;
+  }
+  
+  .footer-basic .social > a:hover {
+	opacity:0.9;
+  }
+  
+  .footer-basic .copyright {
+	margin-top:15px;
+	text-align:center;
+	font-size:13px;
+	color:#aaa;
+	margin-bottom:0;
+  }
+  
+  .list-inline {
+  	display: flex;
+	  width: fit-content;
+	  /* padding: 0; */
+	  margin: 0 auto;
+  }
