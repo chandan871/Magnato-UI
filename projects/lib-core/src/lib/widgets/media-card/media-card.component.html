@@ -1,0 +1,19 @@
+<h3 class="card-title">Related Content</h3>
+<!-- {{relatedMedia[0].name}}
+ <div class="row" class="movie-flow">
+   <div *ngFor="let media of relatedMedia; let i = index; let first= first; let last=last;" class="movie-flow">
+     <div class="card-movie">
+       <img [src]="media.poster" height="350" width="200">
+       <br>
+     </div>
+   </div>
+ </div> -->
+
+ <div fxLayout="row" class="movie-flow">
+    <div *ngFor="let media of relatedMedia; let i = index; let first= first; let last=last;">
+      <div class="card-movie" (click)="getMediaDetails(media.id)" [ngClass]="{first: first, last: last}">
+        <img [src]="media.poster" width="auto">
+        <br>
+      </div>
+    </div>
+  </div>

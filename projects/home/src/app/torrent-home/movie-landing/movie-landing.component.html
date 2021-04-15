@@ -31,7 +31,7 @@
  </div>
  <h6 class="card-title">{{"Star Cast"}}</h6>
  <div fxLayout="row" class="movie-flow">
-   <div *ngFor="let cast of mediaDetilsResponse.cast; let i = index; let first= first; let last=last;" class="movie-flow">
+   <div *ngFor="let cast of mediaDetilsResponse.cast | slice:0:10; let i = index; let first= first; let last=last;" class="movie-flow">
      <div class="card-movie">
        <img [src]="cast.image" height="150" width="100">
        <p>{{cast.name}}</p>
@@ -40,4 +40,8 @@
    </div>
  </div>
 </mat-card>
+<lib-core-media-card 
+[relatedMedia]="mediaDetilsResponse.related"
+(sendMediaInfo)="getSelectedMediaDetails($event)">
+</lib-core-media-card>
 

@@ -1,0 +1,46 @@
+/* .movie-flow {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+  .card-movie {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    margin-right: 1rem;
+    margin-left: 1rem;
+    padding-right: 0px !important;
+    box-shadow: 5px 15px 30px rgba(0,0,0,0.3) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    
+}
+
+.first {
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+} */
+
+.card-movie {
+    /* margin-right: 2rem;
+    margin: 7%, 7%, 7%, 7% !important; */
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    margin-right: 1rem;
+    margin-left: 1rem;
+    padding-right: 0px !important;
+    max-width: 180px !important;
+    max-height: 250px !important;
+    box-shadow: 5px 15px 30px rgba(0,0,0,0.3) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    
+}
+
+.first {
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+}
+
+.movie-flow {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
