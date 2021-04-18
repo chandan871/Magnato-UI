@@ -41,4 +41,37 @@ export class HomePageService {
     })
   )
  }
+
+ /**
+  * method used to get torrent file
+  * @param media id
+  * returns torrent
+  */
+ public searchTorrent(mediaId: string): Observable<Object> {
+  return this.http.get(this.api+API_MAP.API_200_getTorrent.url, {params: {searchquery: mediaId}}).pipe(
+    map((response: HttpResponse<Object>) => {
+      console.log(response);
+      return response;
+    }), catchError((error: HttpErrorResponse) => {
+      return observableThrowError (error);
+    })
+  )
+ }
+
+ /**
+  * method used to get torrent file
+  * @param media id
+  * returns torrent
+  */
+  public setTorrent(mediaId: string): Observable<Object> {
+    return this.http.get(this.api+API_MAP.API_200_setTorrent.url, {params: {mediaId: mediaId}}).pipe(
+      map((response: HttpResponse<Object>) => {
+        console.log(response);
+        return response;
+      }), catchError((error: HttpErrorResponse) => {
+        return observableThrowError (error);
+      })
+    )
+   }
+
 }
