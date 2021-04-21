@@ -17,10 +17,12 @@ export class MovieLandingComponent implements OnInit {
   private ngUnSubscribe: Subject<void>
 
   private loadInitialMovie: string;
+
+  private torrentTimeout: any;
   
   constructor(private homeService: HomePageService) {
     this.ngUnSubscribe = new Subject<void>();
-    this.loadInitialMovie = 'tt2948372';
+    this.loadInitialMovie = 'tt6723592';
    }
 
   ngOnInit(): void {
@@ -30,7 +32,7 @@ export class MovieLandingComponent implements OnInit {
 
   /**
    * fetches media detils
-   * returns void
+   * @returns void
    */
    private getMediaDetails(mediaId?: string, refresh?: boolean): void {
     this.homeService.getMovieDetails(mediaId).pipe(
@@ -66,9 +68,7 @@ export class MovieLandingComponent implements OnInit {
     this.homeService.searchTorrent(mediaId).pipe(
       takeUntil(this.ngUnSubscribe.asObservable())).subscribe((torrentInfo: any) => {
         console.log(torrentInfo);
-        setTimeout(() => {
-          this.getCurrentMediaStatus(mediaId);
-        }, 8000);
+          this.getTorrentStatus(mediaId);
       }), ((error: any) => {
         console.log(error);
       })
@@ -81,12 +81,24 @@ export class MovieLandingComponent implements OnInit {
     this.homeService.setTorrent(mediaId).pipe(
       takeUntil(this.ngUnSubscribe.asObservable())).subscribe((torrentInfo: any) => {
         console.log(torrentInfo);
-        setTimeout(() => {
+        console.log(torrentInfo.successs);
+        if (torrentInfo.successs == true) {
           this.isMediaReady = true;
-        }, 2000);
+          clearTimeout(this.torrentTimeout);
+        }
       }), ((error: any) => {
         console.log(error);
       })
+  }
+  
+  private getTorrentStatus(mediaId) {
+    const interval = 35000;
+    this.torrentTimeout = setInterval(() => {
+      this.getCurrentMediaStatus(mediaId);
+    }, interval)
+    if (this.isMediaReady) {
+      clearTimeout(this.torrentTimeout);
+    }
   }
 
 }
