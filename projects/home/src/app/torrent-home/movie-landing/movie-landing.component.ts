@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { HomePageService } from '../home-page/service/home-page.service';
@@ -8,7 +8,7 @@ import { HomePageService } from '../home-page/service/home-page.service';
   templateUrl: './movie-landing.component.html',
   styleUrls: ['./movie-landing.component.scss']
 })
-export class MovieLandingComponent implements OnInit {
+export class MovieLandingComponent implements OnInit, OnDestroy {
 
   public mediaDetilsResponse: any;
 
@@ -24,6 +24,11 @@ export class MovieLandingComponent implements OnInit {
     this.ngUnSubscribe = new Subject<void>();
     this.loadInitialMovie = 'tt6723592';
    }
+  ngOnDestroy(): void {
+    this.ngUnSubscribe.next();
+    this.ngUnSubscribe.complete();
+    clearTimeout(this.torrentTimeout);
+  }
 
   ngOnInit(): void {
     this.isMediaReady = false;
@@ -88,11 +93,15 @@ export class MovieLandingComponent implements OnInit {
         }
       }), ((error: any) => {
         console.log(error);
+      }), (() => {
+        if (this.isMediaReady) {
+          clearTimeout(this.torrentTimeout);
+        }
       })
   }
   
   private getTorrentStatus(mediaId) {
-    const interval = 35000;
+    const interval = 15000;
     this.torrentTimeout = setInterval(() => {
       this.getCurrentMediaStatus(mediaId);
     }, interval)
