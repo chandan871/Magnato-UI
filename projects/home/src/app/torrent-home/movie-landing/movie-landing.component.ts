@@ -22,12 +22,12 @@ export class MovieLandingComponent implements OnInit, OnDestroy {
   
   constructor(private homeService: HomePageService) {
     this.ngUnSubscribe = new Subject<void>();
-    this.loadInitialMovie = 'tt6723592';
+    this.loadInitialMovie = 'tt5034838';
    }
   ngOnDestroy(): void {
     this.ngUnSubscribe.next();
     this.ngUnSubscribe.complete();
-    clearTimeout(this.torrentTimeout);
+    clearInterval(this.torrentTimeout);
   }
 
   ngOnInit(): void {
@@ -89,24 +89,28 @@ export class MovieLandingComponent implements OnInit, OnDestroy {
         console.log(torrentInfo.successs);
         if (torrentInfo.successs == true) {
           this.isMediaReady = true;
-          clearTimeout(this.torrentTimeout);
+          clearInterval(this.torrentTimeout);
         }
       }), ((error: any) => {
         console.log(error);
       }), (() => {
         if (this.isMediaReady) {
-          clearTimeout(this.torrentTimeout);
+          clearInterval(this.torrentTimeout);
         }
       })
   }
   
   private getTorrentStatus(mediaId) {
     const interval = 15000;
+    if(this.torrentTimeout){
+      clearTimeout(this.torrentTimeout);
+      this.torrentTimeout = null;
+  }
     this.torrentTimeout = setInterval(() => {
       this.getCurrentMediaStatus(mediaId);
     }, interval)
     if (this.isMediaReady) {
-      clearTimeout(this.torrentTimeout);
+      clearInterval(this.torrentTimeout);
     }
   }
 
