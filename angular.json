@@ -68,7 +68,8 @@
               "projects/home/src/assets"
             ],
             "styles": [
-              "projects/home/src/styles.scss"
+              "projects/home/src/styles.scss",
+              "node_modules/@videogular/ngx-videogular/fonts/videogular.css"
             ],
             "scripts": []
           },
