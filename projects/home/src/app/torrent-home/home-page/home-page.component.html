@@ -1,7 +1,8 @@
 <br><br>
 <mat-icon class="mat-movie-header">
-<h6 class="movie-header">TRENDING MOVIES</h6>
+<h6 class="movie-header">FEATURED</h6>
 </mat-icon>
+<br><br>
 <mat-carousel
   timings="250ms ease-in"
   [autoplay]="false"
@@ -26,18 +27,38 @@
   ></mat-carousel-slide>
 </mat-carousel>
 
-<br><br><br><br>
+<mat-icon class="mat-movie-header">
+  <h6 class="movie-header">MOVIES</h6>
+  </mat-icon>
 <div fxLayout="row" class="movie-flow">
   <div *ngFor="let movie of movieListResponse; let i = index; let first= first; let last=last;">
-    <div class="card-movie" (click)="navigateToMovieLnding()" [ngClass]="{first: first, last: last}">
-      <img [src]="movie[0].image" width="auto">
+    <div *ngIf="movie[0].image" class="card-movie" (click)="navigateToMovieLnding()" [ngClass]="{first: first, last: last}">
+      <img [src]="movie[0].image" width="180px">
       <br>
     </div>
   </div>
 </div>
+<div div fxLayout="row" fxLayout.md="column" style="float: right;">
+  <a href="#" class="myButton">View More</a>
+</div>
+
+<mat-icon class="mat-movie-header">
+  <h6 class="movie-header">TV SERIES</h6>
+  </mat-icon>
+<div fxLayout="row" class="movie-flow">
+  <div *ngFor="let tv of trendingTvList; let i = index; let first= first; let last=last;">
+    <div class="card-movie" (click)="navigateToMovieLnding()" [ngClass]="{first: first, last: last}">
+      <img [src]="tv.poster" width="180px">
+      <br>
+    </div>
+  </div>
+</div>
+<div div fxLayout="row" fxLayout.md="column" style="float: right;">
+  <a href="#" class="myButton">View More</a>
+</div>
 
 
-<div fxLayout="row" fxLayout.xs="column" fxFlexFill class="component-color">
+<!-- <div fxLayout="row" fxLayout.xs="column" fxFlexFill class="component-color">
   <div fxFlex="15" class="sec1" class="side-space">
   </div>
   <div fxFlex="70" class="sec2">
@@ -47,9 +68,9 @@
       <i class="fas fa-magnet"></i>
       <input autofocus type="text" matInput placeholder="Paste or drop your magnet link here" #link>
     </mat-form-field>
-    <!-- <button type="submit" (click)="getMagnetLink(link.value)" mat-raised-button color="primary">Convert</button> -->
+     <button type="submit" (click)="getMagnetLink(link.value)" mat-raised-button color="primary">Convert</button>
   </mat-card>
-  <br>
+  <br> -->
   <!-- <ng-container >
   <mat-card>
 

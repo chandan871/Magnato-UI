@@ -48,7 +48,12 @@ export class MovieLandingComponent implements OnInit, OnDestroy {
         if (refresh) {
           this.isMediaReady = false;
         }
-        this.getMegnaticLink(mediaId);
+        if (localStorage.getItem('imdbId') != mediaId) {
+          this.getMegnaticLink(mediaId);
+          localStorage.setItem('imdbId', mediaId);
+        } else {
+          this.getTorrentStatus(mediaId);
+        }
       }), ((error: any) => {
         console.log(error);
       })

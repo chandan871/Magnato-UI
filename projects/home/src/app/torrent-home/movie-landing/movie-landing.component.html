@@ -1,4 +1,19 @@
 <br><br>
+<div>
+   <div class="jss50 jss52" *ngIf="!isMediaReady"
+[ngStyle]="{'background': ' url(https://m.media-amazon.com/images/M/MV5BZWVjMmY4ODUtMmYzMC00NDdjLWE4MjMtOWUzMDBlNzczOGMwXkEyXkFqcGdeQWpnYW1i._V1_.jpg)'}">
+</div>
+<div class="jss50 jss52" *ngIf="isMediaReady">
+<ng-container>
+   <div class="col-md-3 d-none d-md-block">
+    <video id="videoPlayer" width="1400" height="650" poster="https://m.media-amazon.com/images/M/MV5BZWVjMmY4ODUtMmYzMC00NDdjLWE4MjMtOWUzMDBlNzczOGMwXkEyXkFqcGdeQWpnYW1i._V1_.jpg" controls muted="muted"> 
+        <source src="http://localhost:9000/media-source" type="video/webm">
+    </video> 
+   </div>
+   <!-- <lib-core-video-player></lib-core-video-player> -->
+  </ng-container>
+</div>
+</div>
 <mat-card></mat-card>
 <mat-card>
 <div class="card-body">

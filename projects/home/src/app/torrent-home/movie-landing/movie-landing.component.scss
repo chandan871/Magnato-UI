@@ -24,6 +24,27 @@
   flex-wrap: wrap !important;
 }
 
+.jss52 {
+  display: block!important;
+  background-size: cover!important;
+  background-repeat: no-repeat!important;
+  background-repeat-x: no-repeat!important;
+  background-repeat-y: no-repeat!important;
+  background-position: 50% 25%!important;
+  background-position-x: 50%!important;
+  background-position-y: 25%!important;
+}
+
+@media (max-width: 2560px){
+.jss50 {
+    height: 650px!important;
+}
+}
+jss50 {
+  width: 100%!important;
+  height: 650px!important;
+  position: relative!important;
+}
 
 
 // .card-body {

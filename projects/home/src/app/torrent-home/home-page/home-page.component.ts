@@ -20,6 +20,7 @@ export class HomePageComponent implements OnInit, OnDestroy {
   slides: { image: string; }[]
 
   public movieListResponse: any;
+  public trendingTvList: any;
 
   private ngUnSubscribe: Subject<void>
 
@@ -32,9 +33,11 @@ export class HomePageComponent implements OnInit, OnDestroy {
 
   /**
    * method to load initial data
+   * @returns void
    */
   ngOnInit(): void {
     this.getListOfMovies();
+    //this.clearUserActivity();
   }
 
   /**
@@ -53,7 +56,8 @@ export class HomePageComponent implements OnInit, OnDestroy {
     this.homeService.getAllMovies().pipe(
       takeUntil(this.ngUnSubscribe.asObservable())).subscribe((movieList: any) => {
         console.log(movieList);
-        this.movieListResponse = movieList.moviesPosterResponse;
+        this.movieListResponse = movieList[0].moviesPosterResponse;
+        this.trendingTvList = movieList[1].trendingTvSeries.trending;
       }), ((error: any) => {
         console.log(error);
       })
@@ -65,6 +69,13 @@ export class HomePageComponent implements OnInit, OnDestroy {
    */
   public navigateToMovieLnding(): void {
     this.router.navigate(['home/movie-landing']);
+  }
+  
+  private clearUserActivity() {
+    this.homeService.clearTorrentData().pipe(
+      takeUntil(this.ngUnSubscribe.asObservable())).subscribe((status: object) => {
+        console.log('error', status);
+      });
   }
 
 }
