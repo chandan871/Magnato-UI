@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { StateStoreUtilService } from '../../app-support/util/state-store-util.service';
 import { HomePageService } from '../home-page/service/home-page.service';
 
 @Component({
@@ -16,13 +17,16 @@ export class MovieLandingComponent implements OnInit, OnDestroy {
 
   private ngUnSubscribe: Subject<void>
 
-  private loadInitialMovie: string;
-
   private torrentTimeout: any;
+
+  private imdbId: string;
   
-  constructor(private homeService: HomePageService) {
+  constructor(
+    private homeService: HomePageService,
+    private stateStoreUtilService: StateStoreUtilService
+    ) {
     this.ngUnSubscribe = new Subject<void>();
-    this.loadInitialMovie = 'tt5034838';
+    this.imdbId = this.stateStoreUtilService.getImdbId();
    }
   ngOnDestroy(): void {
     this.ngUnSubscribe.next();
@@ -32,7 +36,7 @@ export class MovieLandingComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.isMediaReady = false;
-    this.getMediaDetails(this.loadInitialMovie);
+    this.getMediaDetails(this.imdbId);
   }
 
   /**

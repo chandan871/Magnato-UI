@@ -3,6 +3,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { StateStoreUtilService } from '../../app-support/util/state-store-util.service';
 import { FileService } from './../../../../../lib-core/src/public-api';
 import { HomePageService } from './service/home-page.service';
 declare const WebTorrent: any ;
@@ -27,7 +28,9 @@ export class HomePageComponent implements OnInit, OnDestroy {
 
   constructor(private homeService: HomePageService, 
               private sanitizer: DomSanitizer,
-              private router: Router) { 
+              private router: Router,
+              private stateStoreUtilService: StateStoreUtilService
+              ) { 
     this.ngUnSubscribe = new Subject<void>();
   }
 
@@ -67,7 +70,8 @@ export class HomePageComponent implements OnInit, OnDestroy {
    * navigates to movie lnding page
    * returns void
    */
-  public navigateToMovieLnding(): void {
+  public navigateToMovieLnding(imdb: string): void {
+    this.stateStoreUtilService.setImdbId(imdb);
     this.router.navigate(['home/movie-landing']);
   }
   

@@ -32,7 +32,7 @@
   </mat-icon>
 <div fxLayout="row" class="movie-flow">
   <div *ngFor="let movie of movieListResponse; let i = index; let first= first; let last=last;">
-    <div *ngIf="movie[0].image" class="card-movie" (click)="navigateToMovieLnding()" [ngClass]="{first: first, last: last}">
+    <div *ngIf="movie[0].image" class="card-movie" (click)="navigateToMovieLnding(movie[0].imdb)" [ngClass]="{first: first, last: last}">
       <img [src]="movie[0].image" width="180px">
       <br>
     </div>
@@ -47,7 +47,7 @@
   </mat-icon>
 <div fxLayout="row" class="movie-flow">
   <div *ngFor="let tv of trendingTvList; let i = index; let first= first; let last=last;">
-    <div class="card-movie" (click)="navigateToMovieLnding()" [ngClass]="{first: first, last: last}">
+    <div class="card-movie" (click)="navigateToMovieLnding(tv.id)" [ngClass]="{first: first, last: last}">
       <img [src]="tv.poster" width="180px">
       <br>
     </div>

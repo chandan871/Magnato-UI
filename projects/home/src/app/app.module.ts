@@ -17,6 +17,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { SearchBoxComponent } from './top-menu/search-box/search-box.component';
 import { HomePageService } from './torrent-home/home-page/service/home-page.service';
 import { MovieLandingComponent } from './torrent-home/movie-landing/movie-landing.component';
+import { StateStoreUtilService } from './app-support/util/state-store-util.service';
+import { StateStoreService } from './app-support/state/state-store.service';
 
 
 
@@ -42,7 +44,7 @@ import { MovieLandingComponent } from './torrent-home/movie-landing/movie-landin
     LibCoreModule,
     AppRoutingModule
   ],
-  providers: [FileService, HomePageService],
+  providers: [FileService, HomePageService, StateStoreUtilService, StateStoreService],
   bootstrap: [AppComponent]
 })
 export class HomeModule { }
