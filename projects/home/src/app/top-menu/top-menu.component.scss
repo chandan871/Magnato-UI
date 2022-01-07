@@ -46,3 +46,12 @@ letter-spacing: 1px;
     display: none;
   }
 }
+
+.side-menu{
+  position: inherit;
+  height: 50%;
+  display: inherit;
+}
+mat-sidenav {
+  left: 0;
+}
