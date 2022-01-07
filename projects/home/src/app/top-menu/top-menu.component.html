@@ -1,7 +1,7 @@
 <div>
   <mat-toolbar color="primary" class="toolbar-setting w3-container">
     <mat-toolbar-row>
-      <button mat-icon-button (click)="sidenav.toggle()" fxShow="true" fxHide.gt-sm>
+      <button mat-icon-button (click)="sidenav.toggle();" fxShow="true" fxHide.gt-sm>
         <mat-icon>menu</mat-icon>
       </button>
       <span [routerLink] = "['home']" mat-button>X-Stream...</span>
@@ -22,20 +22,19 @@
     </mat-toolbar-row>
   </mat-toolbar>
 </div>
-<div style="height: 80vh;" class="mobile-view">
-  <mat-sidenav-container fxFlexFill>
-    <mat-sidenav #sidenav>
-      <mat-nav-list>
-        <a (click)="sidenav.toggle()" href="" mat-list-item>Close</a>
-        <a href="#" mat-list-item>Menu Item 1</a>
-        <a href="#" mat-list-item>Menu Item 2</a>
-        <a href="#" mat-list-item>Menu Item 3</a>
-        <a href="#" mat-list-item>Menu Item 4</a>
-        <a href="#" mat-list-item>Menu Item 5</a>
-        <a href="#"mat-list-item>Menu Item 6</a>
-      </mat-nav-list>
+<div>
+  <mat-sidenav-container fxFlexFill class="side-menu">
+    <mat-sidenav #sidenav fxLayout="column">
+      <div fxLayout="column">
+        <a (click)="sidenav.toggle();" mat-button>Close</a>
+        <a href="#" mat-button>Home</a>
+        <a href="#" mat-button>MOVIE</a>
+        <a href="#" mat-button>TV SHOWS</a>
+        <a href="#" mat-button>CATEGORY</a>
+        <a href="#" mat-button>HINDI DUBBED</a>
+      </div>
     </mat-sidenav>
-    <mat-sidenav-content fxFlexFill>Main content</mat-sidenav-content>
   </mat-sidenav-container>
 </div>
+
 <router-outlet></router-outlet>
